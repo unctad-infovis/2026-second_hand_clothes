@@ -185,6 +185,7 @@ export const DataLoader = {
       STATE.effectiveThreshold = 0;
       STATE.totalBilateral = sum(pairFlows, d => d.netValue);
       STATE.totalBilateralCount = pairFlows.length;
+      STATE.totalByCategory = this.sumByCategory(pairFlows);
       STATE.rawNodeStats = this.computeStatsFromNetFlows(pairFlows);
       // Force a recompute of the pre-threshold totals once the pairs are gone.
       this._preThresholdKey = null;
@@ -231,6 +232,7 @@ export const DataLoader = {
       this._preThresholdKey = preKey;
       STATE.totalBilateral = sum(netFlows, d => d.netValue);
       STATE.totalBilateralCount = netFlows.length;
+      STATE.totalByCategory = this.sumByCategory(netFlows);
       STATE.rawNodeStats = this.computeStatsFromNetFlows(netFlows);
     }
 
@@ -299,6 +301,14 @@ export const DataLoader = {
       }
     });
     return gross > 0 || any ? { gross, net } : null;
+  },
+
+  sumByCategory(netFlows) {
+    const totals = {};
+    netFlows.forEach(d => {
+      totals[d.flowCategory] = (totals[d.flowCategory] || 0) + d.netValue;
+    });
+    return totals;
   },
 
   computeStatsFromNetFlows(netFlows) {
