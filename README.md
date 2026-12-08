@@ -48,7 +48,7 @@ Source data kept outside the build, in `data/`:
 
 Update the `?v=` query parameter to match the current build version to bust the cache.
 
-`public/assets/drupal-app.json` is the Drupal app manifest (title, container markup, `js`/`css` paths, thumbnail, `version`). `scripts/postbuild.js` bumps `version` on every `npm run build` and generates a placeholder thumbnail (`img/thumbnail.svg`) if no real one exists. Drop a real image in `public/assets/img/` and update `thumbnail` in the manifest when one is available.
+`public/assets/drupal-app.json` is the Drupal app manifest (title, container markup, `js`/`css` paths, thumbnail, `version`). `scripts/postbuild.js` bumps `version` on every `npm run build` and would generate a placeholder thumbnail if the declared one were missing. The thumbnail is `public/assets/img/thumbnail.png`, a 1200 × 630 screenshot of the Explore view. Retake it if the design changes.
 
 ## Rights of usage
 
