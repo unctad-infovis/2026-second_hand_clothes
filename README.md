@@ -12,14 +12,14 @@ The map logic is a React port of the stand-alone [UNCTAD-TED/SHC-trade-visualiza
 
 ## Features
 
-* **Metric and year** – switch between trade value (USD) and weight (kg), 2015–2024
-* **Filters** – region, exporter and importer country pickers, trade value threshold, top-N limit and flow direction
-* **Insight panels** – country panels and corridor (arc) modals with trend charts, concentration (HHI) and KPIs
-* **Animate** – bar-chart race over the years, with hosted round flags from `@unctad-infovis/unctad-flags`
-* **Guided tour** – spotlight walkthrough of the features (`custom/tour/`)
-* **CSV export** – per country, per corridor or for the current view
-* **Deep links** – the visible view is serialised into the URL hash, for example `#m=value&y=2024&r=Africa&f=ns,sn&x=USA,DEU`. Keys: `m` metric, `y` year, `r` region, `t` threshold, `n` top-N, `f` flow categories, `x`/`i` exporters/importers, `p` drawn `EXPORTER-IMPORTER` pairs. See `custom/deepLink.js`.
-* **Accessibility** – honours `prefers-reduced-motion` (`custom/motion.js`, `styles/reduced-motion.css`)
+- **Metric and year** – switch between trade value (USD) and weight (kg), 2015–2024
+- **Filters** – region, exporter and importer country pickers, trade value threshold, top-N limit and flow direction
+- **Insight panels** – country panels and corridor (arc) modals with trend charts, concentration (HHI) and KPIs
+- **Animate** – bar-chart race over the years, with hosted round flags from `@unctad-infovis/unctad-flags`
+- **Guided tour** – spotlight walkthrough of the features (`custom/tour/`)
+- **CSV export** – per country, per corridor or for the current view
+- **Deep links** – the visible view is serialised into the URL hash, for example `#m=value&y=2024&r=Africa&f=ns,sn&x=USA,DEU`. Keys: `m` metric, `y` year, `r` region, `t` threshold, `n` top-N, `f` flow categories, `x`/`i` exporters/importers, `p` drawn `EXPORTER-IMPORTER` pairs. See `custom/deepLink.js`.
+- **Accessibility** – honours `prefers-reduced-motion` (`custom/motion.js`, `styles/reduced-motion.css`)
 
 ## Data
 
@@ -27,13 +27,13 @@ Static JSON in `public/assets/data/`, loaded at runtime: `<year>.json` (bilatera
 
 Loaded only when needed, to keep the first visit small:
 
-* `bilateral_history.json` (and `weight/bilateral_history.json`, about 2 MB each) – fetched when a country panel, corridor modal, compare modal or CSV export first needs it
-* `routes/<ISO3>.json` – sea routes, sliced per country (average 70 KB, largest about 240 KB). Only the focused country's slice is fetched, when **Sea routes** is switched on.
+- `bilateral_history.json` (and `weight/bilateral_history.json`, about 2 MB each) – fetched when a country panel, corridor modal, compare modal or CSV export first needs it
+- `routes/<ISO3>.json` – sea routes, sliced per country (average 70 KB, largest about 240 KB). Only the focused country's slice is fetched, when **Sea routes** is switched on.
 
 Source data kept outside the build, in `data/`:
 
-* `routes.full.json` – the full sea-route set. `npm run slice-routes` (`scripts/slice-routes.mjs`) regenerates `public/assets/data/routes/` from it, keeping only inter-regional pairs, rounding coordinates to 2 decimals and dropping unused properties. Re-run it whenever `routes.full.json` changes.
-* `worldmap-economies-54030.topo.json`, `ports.json` – not used by the app
+- `routes.full.json` – the full sea-route set. `npm run slice-routes` (`scripts/slice-routes.mjs`) regenerates `public/assets/data/routes/` from it, keeping only inter-regional pairs, rounding coordinates to 2 decimals and dropping unused properties. Re-run it whenever `routes.full.json` changes.
+- `worldmap-economies-54030.topo.json`, `ports.json` – not used by the app
 
 ## Embedding
 
@@ -48,6 +48,8 @@ Source data kept outside the build, in `data/`:
 
 Update the `?v=` query parameter to match the current build version to bust the cache.
 
+`public/assets/drupal-app.json` is the Drupal app manifest (title, container markup, `js`/`css` paths, thumbnail, `version`). `scripts/postbuild.js` bumps `version` on every `npm run build` and generates a placeholder thumbnail (`img/thumbnail.svg`) if no real one exists. Drop a real image in `public/assets/img/` and update `thumbnail` in the manifest when one is available.
+
 ## Rights of usage
 
 Contact Teemo Tebest.
@@ -56,8 +58,8 @@ Contact Teemo Tebest.
 
 This is a Vite + React project.
 
-* `npm install`
-* `npm run start`
+- `npm install`
+- `npm run start`
 
 Project should start at: http://localhost:8080
 
@@ -75,35 +77,35 @@ The following packages are used in this project by default.
 
 ### Shared UNCTAD packages
 
-* **@unctad-infovis/general-tools** — shared React components (`ButtonAnchor`, `ButtonShare`, `ChartDataWrapper`, `Image`, `ProgressBar`, `Quote`, `Select`, `Tooltip`, `UNCTADSiteHeader`, `BackToTop`, …), helpers (`BasePath`, `LoadFile`, `CsvToJson`, `FormatNr`, `RoundNr`, `UseIsVisible`, …) and base design-token styles
-* **@unctad-infovis/unctad-flags** — hosted round country flag SVGs, resolved with `getFlagUrl(iso2)` (used in the Animate panel)
+- **@unctad-infovis/general-tools** — shared React components (`ButtonAnchor`, `ButtonShare`, `ChartDataWrapper`, `Image`, `ProgressBar`, `Quote`, `Select`, `Tooltip`, `UNCTADSiteHeader`, `BackToTop`, …), helpers (`BasePath`, `LoadFile`, `CsvToJson`, `FormatNr`, `RoundNr`, `UseIsVisible`, …) and base design-token styles
+- **@unctad-infovis/unctad-flags** — hosted round country flag SVGs, resolved with `getFlagUrl(iso2)` (used in the Animate panel)
 
 These packages are published from the [`un-init-project`](https://github.com/unctad-infovis/un-init-project) monorepo to GitHub Packages, so installing needs an `.npmrc` with `@unctad-infovis:registry=https://npm.pkg.github.com` and a `GITHUB_PACKAGES_TOKEN` environment variable.
 
 ### Project specific
 
-* **d3** — used to create the map and charts
-* **topojson-client** — used to create the map
+- **d3** — used to create the map and charts
+- **topojson-client** — used to create the map
 
 ### Build & Dev Server
 
-* **vite** — development server with hot module replacement and production bundler, replaces webpack
-* **@vitejs/plugin-react** — adds React and JSX support to Vite
+- **vite** — development server with hot module replacement and production bundler, replaces webpack
+- **@vitejs/plugin-react** — adds React and JSX support to Vite
 
 ### React
 
-* **react** — UI component library
-* **react-dom** — renders React components to the DOM
+- **react** — UI component library
+- **react-dom** — renders React components to the DOM
 
 ### Formatter & Linter
 
-* **@biomejs/biome** — formats and lints JS, JSX and CSS files on save, replaces ESLint + Prettier
+- **@biomejs/biome** — formats and lints JS, JSX and CSS files on save, replaces ESLint + Prettier
 
 ### Minification
 
-* **terser** — minifies the production JavaScript bundle, removes console.logs in production builds
+- **terser** — minifies the production JavaScript bundle, removes console.logs in production builds
 
 ### MDX
 
-* **@mdx-js/rollup** — Vite/Rollup plugin that compiles MDX files into React components
-* **@mdx-js/react** — provides React context for MDX components
+- **@mdx-js/rollup** — Vite/Rollup plugin that compiles MDX files into React components
+- **@mdx-js/react** — provides React context for MDX components

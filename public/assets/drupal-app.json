@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "title": "Global Second-Hand Clothes Trade Monitor",
+  "index": "../index.html",
+  "container": "<div id=\"app-root-2026-second_hand_clothes\" class=\"app-root-2026-second_hand_clothes\">Loading...</div>",
+  "script_type": "module",
+  "js": [
+    "../js/2026-second_hand_clothes.min.js"
+  ],
+  "css": [
+    "font/fonts.css",
+    "../css/2026-second_hand_clothes.min.css"
+  ],
+  "thumbnail": "img/thumbnail.svg",
+  "version": "1"
+}

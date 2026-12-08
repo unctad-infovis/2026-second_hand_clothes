@@ -775,7 +775,7 @@
   .filter-bar .filter-inner {
     gap: 8px 9px;
   }
-  .country-picker-btn {
+  .country-picker-btn.country-picker-btn {
     max-width: 172px;
   }
   .country-picker-btn .picker-value {

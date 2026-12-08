@@ -26,7 +26,10 @@ for (const [key, route] of Object.entries(routes)) {
     geometry: { type: route.geometry.type, coordinates: route.geometry.coordinates.map(round) },
     properties: { origin_iso: route.properties.origin_iso }
   };
-  for (const iso of [a, b]) (slices[iso] ??= {})[key] = slim;
+  for (const iso of [a, b]) {
+    slices[iso] ??= {};
+    slices[iso][key] = slim;
+  }
   kept++;
 }
 

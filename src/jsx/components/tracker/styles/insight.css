@@ -193,7 +193,8 @@
     grid-template-columns: 20fr 20fr 60fr;
     margin-top: 1px;
 
-    span {
+    /* :nth-child(n) matches every label; it keeps the specificity level of the axis rules above */
+    span:nth-child(n) {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -302,6 +303,15 @@
       &.cur {
         font-weight: 700;
       }
+    }
+
+    /* Body rows can carry a row label (comparison table) */
+    tbody th {
+      border-bottom: 1px solid var(--un-color-grey-lightest);
+      color: var(--un-color-grey-dark);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      padding: 5px 6px;
     }
 
     th:first-child,
@@ -626,15 +636,6 @@
     margin-right: 5px;
     vertical-align: 0;
     width: 8px;
-  }
-
-  /* Body rows can carry a row label (comparison table) */
-  .si-table tbody th {
-    border-bottom: 1px solid var(--un-color-grey-lightest);
-    color: var(--un-color-grey-dark);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    padding: 5px 6px;
   }
 
   /* Comparison pop-up: two named columns around a label column ─ */
