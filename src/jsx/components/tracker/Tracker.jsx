@@ -585,8 +585,8 @@ const Tracker = () => (
           <section className="method-section">
             <h3 className="method-section-title">What the map shows</h3>
             <p className="method-note">
-              To avoid visual overload, the map draws only the largest net flows. The <strong>On map</strong> figure in the key-figures bar gives the total of the lines drawn and its share of all net flows in the current region or selection. The <strong>N&rarr;S share</strong> and <strong>S&rarr;S share</strong>, like the top net exporter and importer, are computed over all net flows in the current region or selection, not only the lines drawn. The minimum flow size and the number of lines are set under{' '}
-              <strong>Lines</strong> in the filter bar.
+              To avoid visual overload, the map draws only the largest net flows. The <strong>On map</strong> figure in the key-figures bar gives the total of the lines drawn and its share of all net flows in the current region or selection. The <strong>N&rarr;S share</strong> and <strong>S&rarr;S share</strong>, like
+              the top net exporter and importer, are computed over all net flows in the current region or selection, not only the lines drawn. The minimum flow size and the number of lines are set under <strong>Lines</strong> in the filter bar.
             </p>
             <dl className="method-dl">
               <dt>Auto (default)</dt>
